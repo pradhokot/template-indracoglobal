@@ -31,6 +31,12 @@ body {
    width: 80% !important;
 }
 
+@media (min-width: 992px) {
+   .w-lg-auto {
+      width: auto !important;
+   }
+}
+
 /* Sembunyikan slot gambar backend jika src kosong atau gagal dimuat agar fallback z-0 tampil */
 .img-slot:not([src]),
 .img-slot[src=""],
@@ -82,13 +88,15 @@ body {
    }
 }
 
+.link-opacity-50-hover.active,
 .dropdown .link-body-emphasis.active,
 .dropdown.is-open>.link-body-emphasis,
 .dropdown:not([data-mega-dropdown]):hover>.link-body-emphasis {
    --bs-link-opacity: .5;
 }
 
-/* Nonaktifkan klik hanya pada tautan navigasi aktif atau tab mega-menu aktif tanpa URL tujuan */
+/* Nonaktifkan klik pada tautan/tombol aktif, kecuali tab mega-menu yang memiliki URL tujuan asli */
+.link-opacity-50-hover.active:not([data-mega-tab]),
 [data-nav].active,
 [data-mega-tab].active:is([href=""], [href="#"]) {
    pointer-events: none;
@@ -174,4 +182,24 @@ body {
    border-right: 1px solid var(--bs-border-color);
    padding-right: var(--vr-gap, .5rem);
    margin-right: var(--vr-gap, .5rem);
+}
+
+.btn-outline {
+   --bs-btn-color: var(--bs-body-color);
+   --bs-btn-bg: transparent;
+   --bs-btn-border-color: var(--bs-body-color);
+   --bs-btn-hover-color: var(--bs-body-bg);
+   --bs-btn-hover-bg: var(--bs-body-color);
+   --bs-btn-hover-border-color: var(--bs-body-color);
+   --bs-btn-focus-shadow-rgb: var(--bs-body-color-rgb);
+   --bs-btn-active-color: var(--bs-body-bg);
+   --bs-btn-active-bg: var(--bs-body-color);
+   --bs-btn-active-border-color: var(--bs-body-color);
+   --bs-btn-disabled-color: var(--bs-body-color);
+   --bs-btn-disabled-bg: transparent;
+   --bs-btn-disabled-border-color: var(--bs-border-color);
+}
+
+.bg-color {
+   background-color: var(--bs-body-color);
 }

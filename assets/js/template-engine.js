@@ -8,7 +8,10 @@
  * - data-include="partials/nav.html"    -> @include (mendukung nested include)
  * - data-push="styles|scripts|..."      -> @push
  * - data-stack="styles|scripts|..."     -> @stack
- * - data-config="app-name"              -> config('app.name') dari <meta> di index.html
+ * - data-config="app-name"              -> config('app.name') dari <meta> di index.html (teks)
+ * - data-config-href="app-url"          -> isi atribut href dari <meta> di index.html
+ * - data-config-tel="app-phone"         -> isi atribut href="tel:..." (otomatis sanitasi spasi)
+ * - data-config-mailto="app-email"      -> isi atribut href="mailto:..."
  * - prefix "@/" pada href/src/action    -> asset() / url() relatif terhadap root proyek
  */
 (function () {
@@ -237,6 +240,11 @@
       return config;
    }
 
+   function sanitizeTelHref(phone) {
+      const cleaned = phone.replace(/[^\d+]/g, '');
+      return cleaned ? 'tel:' + cleaned : '';
+   }
+
    function applyConfigs(rootNode, config) {
       if (!rootNode || !rootNode.querySelectorAll) return;
 
@@ -246,6 +254,33 @@
             el.textContent = config[key];
          }
          el.removeAttribute('data-config');
+      });
+
+      rootNode.querySelectorAll('[data-config-href]').forEach(function (el) {
+         const key = el.getAttribute('data-config-href');
+         if (key && Object.prototype.hasOwnProperty.call(config, key) && config[key] !== '') {
+            el.setAttribute('href', config[key]);
+         }
+         el.removeAttribute('data-config-href');
+      });
+
+      rootNode.querySelectorAll('[data-config-tel]').forEach(function (el) {
+         const key = el.getAttribute('data-config-tel');
+         if (key && Object.prototype.hasOwnProperty.call(config, key) && config[key] !== '') {
+            const href = sanitizeTelHref(config[key]);
+            if (href) {
+               el.setAttribute('href', href);
+            }
+         }
+         el.removeAttribute('data-config-tel');
+      });
+
+      rootNode.querySelectorAll('[data-config-mailto]').forEach(function (el) {
+         const key = el.getAttribute('data-config-mailto');
+         if (key && Object.prototype.hasOwnProperty.call(config, key) && config[key] !== '') {
+            el.setAttribute('href', 'mailto:' + config[key]);
+         }
+         el.removeAttribute('data-config-mailto');
       });
    }
 
