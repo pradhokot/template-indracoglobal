@@ -1,5 +1,5 @@
 /**
- * Script utama area admin (pengelolaan sidebar collapse desktop & tooltip)
+ * Script utama area admin (pengelolaan sidebar collapse desktop)
  */
 (function () {
    'use strict';
@@ -35,12 +35,6 @@
             const collapsed = document.body.classList.toggle('sidebar-collapsed');
             setSidebarCollapsed(collapsed);
             toggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-         });
-      }
-
-      if (typeof window.bootstrap !== 'undefined') {
-         document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
-            window.bootstrap.Tooltip.getOrCreateInstance(el);
          });
       }
    }

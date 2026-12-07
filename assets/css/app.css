@@ -44,19 +44,46 @@ body {
    display: none;
 }
 
-.dropdown>.dropdown-menu {
+.app-header {
+   position: sticky;
+   top: 0;
+   z-index: 1025;
+   transition: transform .3s ease;
+   will-change: transform;
+}
+
+.app-header.is-hidden {
+   transform: translateY(-100%);
+}
+
+[data-mega-dropdown] {
+   position: static;
+}
+
+[data-mega-dropdown]>.dropdown-menu {
+   position: absolute;
+   top: 100%;
+   left: 0;
+   right: 0;
+   margin-top: 0;
    padding-top: 1.5rem;
    padding-bottom: 2rem;
 }
 
-.dropdown>.dropdown-menu.show {
-   display: block;
+/* Jembatan hover setinggi padding bawah navbar agar kursor ke panel mega-menu tidak memutus hover */
+[data-mega-dropdown]>.dropdown-menu.show::before {
+   content: "";
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: 100%;
+   height: var(--bs-navbar-padding-y, 2rem);
 }
 
 .mega-menu-backdrop {
    position: fixed;
    inset: 0;
-   z-index: 1015;
+   z-index: 1022;
    background-color: #000;
    opacity: 0;
    visibility: hidden;
@@ -71,6 +98,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+   .app-header,
    .mega-menu-backdrop {
       transition: none;
    }
@@ -82,29 +111,23 @@ body {
    }
 }
 
-@media (hover: hover) and (pointer: fine) {
-   .dropdown:not([data-mega-dropdown]):hover>.dropdown-menu {
-      display: block;
-   }
-}
-
 .link-opacity-50-hover.active,
-.dropdown .link-body-emphasis.active,
-.dropdown.is-open>.link-body-emphasis,
-.dropdown:not([data-mega-dropdown]):hover>.link-body-emphasis {
+[data-mega-dropdown].is-open>.link-body-emphasis {
    --bs-link-opacity: .5;
 }
 
 /* Nonaktifkan klik pada tautan/tombol aktif, kecuali tab mega-menu yang memiliki URL tujuan asli */
 .link-opacity-50-hover.active:not([data-mega-tab]),
-[data-nav].active,
 [data-mega-tab].active:is([href=""], [href="#"]) {
    pointer-events: none;
 }
 
 .logo-brand-olshop {
    object-fit: contain;
-   max-height: 40px;
+   width: auto;
+   height: 100%;
+   max-width: 300px;
+   max-height: 50px;
 }
 
 .nav[role="tablist"] .link-body-emphasis {
@@ -149,24 +172,13 @@ body {
 }
 
 .container,
-.container-fluid,
-.container-lg,
-.container-md,
-.container-sm,
-.container-xl,
-.container-xxl {
+.container-fluid {
    --bs-gutter-x: 2rem;
    width: 100%;
 }
 
 @media (min-width: 576px) {
-
-   .container,
-   .container-lg,
-   .container-md,
-   .container-sm,
-   .container-xl,
-   .container-xxl {
+   .container {
       width: 94%;
       max-width: 1200px;
    }

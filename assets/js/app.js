@@ -4,15 +4,13 @@
 (function () {
    'use strict';
 
+   const SCROLL_DELTA = 8;
+   const MEGA_CLOSE_DELAY_MS = 120;
+
    let globalListenersBound = false;
-
-   function initTooltips() {
-      if (typeof window.bootstrap === 'undefined') return;
-
-      document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
-         window.bootstrap.Tooltip.getOrCreateInstance(el);
-      });
-   }
+   let megaCloseTimer = null;
+   let lastScrollY = 0;
+   let scrollTicking = false;
 
    function hideBrokenImageSlots() {
       document.querySelectorAll('img.img-slot').forEach(function (img) {
@@ -21,6 +19,13 @@
             img.hidden = true;
          }
       });
+   }
+
+   function cancelMegaCloseTimer() {
+      if (megaCloseTimer !== null) {
+         clearTimeout(megaCloseTimer);
+         megaCloseTimer = null;
+      }
    }
 
    function getMegaMenuBackdrop() {
@@ -44,7 +49,7 @@
       backdrop.classList.toggle('show', hasOpenDropdown);
    }
 
-   function setMegaDropdownState(dropdown, isOpen) {
+   function setMegaDropdownState(dropdown, isOpen, skipBackdropSync) {
       const toggle = dropdown.querySelector('[data-mega-toggle]');
       const menu = dropdown.querySelector(':scope > .dropdown-menu');
       if (!toggle || !menu) return;
@@ -52,15 +57,32 @@
       dropdown.classList.toggle('is-open', isOpen);
       menu.classList.toggle('show', isOpen);
       toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      syncMegaMenuBackdrop();
+
+      if (!skipBackdropSync) {
+         syncMegaMenuBackdrop();
+      }
    }
 
-   function closeAllMegaDropdowns(exceptDropdown) {
+   function closeAllMegaDropdowns(exceptDropdown, skipBackdropSync) {
       document.querySelectorAll('[data-mega-dropdown].is-open').forEach(function (dropdown) {
          if (dropdown !== exceptDropdown) {
-            setMegaDropdownState(dropdown, false);
+            setMegaDropdownState(dropdown, false, true);
          }
       });
+
+      if (!skipBackdropSync) {
+         syncMegaMenuBackdrop();
+      }
+   }
+
+   function openMegaDropdown(dropdown) {
+      cancelMegaCloseTimer();
+      const header = document.querySelector('.app-header');
+      if (header) {
+         header.classList.remove('is-hidden');
+      }
+      closeAllMegaDropdowns(dropdown, true);
+      setMegaDropdownState(dropdown, true, false);
    }
 
    function showMegaTab(tabTrigger) {
@@ -68,11 +90,40 @@
       window.bootstrap.Tab.getOrCreateInstance(tabTrigger).show();
    }
 
+   function updateHeaderOnScroll() {
+      scrollTicking = false;
+      const header = document.querySelector('.app-header');
+      if (!header) return;
+
+      const currentScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      const headerHeight = header.offsetHeight || 0;
+      const delta = currentScrollY - lastScrollY;
+
+      if (currentScrollY <= Math.max(headerHeight, 10)) {
+         header.classList.remove('is-hidden');
+         lastScrollY = currentScrollY;
+         return;
+      }
+
+      if (Math.abs(delta) < SCROLL_DELTA) return;
+
+      if (delta > 0) {
+         cancelMegaCloseTimer();
+         closeAllMegaDropdowns(null);
+         header.classList.add('is-hidden');
+      } else {
+         header.classList.remove('is-hidden');
+      }
+
+      lastScrollY = currentScrollY;
+   }
+
    function bindGlobalListeners() {
       if (globalListenersBound) return;
       globalListenersBound = true;
 
       const hoverDevice = window.matchMedia('(hover: hover) and (pointer: fine)');
+      const desktopViewport = window.matchMedia('(min-width: 992px)');
 
       // Fallback otomatis saat gambar slot backend gagal dimuat (404/broken)
       document.addEventListener('error', function (event) {
@@ -82,14 +133,32 @@
          }
       }, true);
 
+      // Slide-up header saat scroll down & slide-down saat scroll up
+      window.addEventListener('scroll', function () {
+         if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(updateHeaderOnScroll);
+         }
+      }, { passive: true });
+
+      // Tutup mega-menu jika viewport mengecil ke mode mobile
+      desktopViewport.addEventListener('change', function (event) {
+         if (!event.matches) {
+            cancelMegaCloseTimer();
+            closeAllMegaDropdowns(null);
+         }
+      });
+
       // Hover & mouseleave pada mega-menu desktop (sinkron dengan aria-expanded)
       document.addEventListener('pointerover', function (event) {
-         if (!hoverDevice.matches || !(event.target instanceof Element)) return;
+         if (!hoverDevice.matches || !desktopViewport.matches || !(event.target instanceof Element)) return;
 
          const dropdown = event.target.closest('[data-mega-dropdown]');
-         if (dropdown && !(event.relatedTarget instanceof Node && dropdown.contains(event.relatedTarget))) {
-            closeAllMegaDropdowns(dropdown);
-            setMegaDropdownState(dropdown, true);
+         if (dropdown) {
+            cancelMegaCloseTimer();
+            if (!dropdown.classList.contains('is-open')) {
+               openMegaDropdown(dropdown);
+            }
          }
 
          const tabTrigger = event.target.closest('header [data-mega-tab][data-bs-target]');
@@ -99,12 +168,22 @@
       });
 
       document.addEventListener('pointerout', function (event) {
-         if (!hoverDevice.matches || !(event.target instanceof Element)) return;
+         if (!hoverDevice.matches || !desktopViewport.matches || !(event.target instanceof Element)) return;
 
          const dropdown = event.target.closest('[data-mega-dropdown]');
-         if (dropdown && !(event.relatedTarget instanceof Node && dropdown.contains(event.relatedTarget))) {
+         if (!dropdown) return;
+
+         const nextTarget = event.relatedTarget;
+         if (nextTarget instanceof Node && dropdown.contains(nextTarget)) return;
+
+         // Jika kursor langsung pindah ke dropdown mega-menu lain, biarkan pointerover menangani tanpa kedipan backdrop
+         if (nextTarget instanceof Element && nextTarget.closest('[data-mega-dropdown]')) return;
+
+         cancelMegaCloseTimer();
+         megaCloseTimer = setTimeout(function () {
+            megaCloseTimer = null;
             setMegaDropdownState(dropdown, false);
-         }
+         }, MEGA_CLOSE_DELAY_MS);
       });
 
       // Klik pada pemicu mega-menu & tab (dukung layar sentuh serta navigasi URL asli)
@@ -115,11 +194,22 @@
          if (megaToggle) {
             const dropdown = megaToggle.closest('[data-mega-dropdown]');
             const rawHref = (megaToggle.getAttribute('href') || '').trim();
-            if (dropdown && (!rawHref || rawHref === '#')) {
-               event.preventDefault();
-               const nextOpen = !dropdown.classList.contains('is-open');
-               closeAllMegaDropdowns(dropdown);
-               setMegaDropdownState(dropdown, nextOpen);
+            const hasRealUrl = Boolean(rawHref && rawHref !== '#');
+
+            if (dropdown) {
+               if (!hasRealUrl) {
+                  event.preventDefault();
+                  const nextOpen = !dropdown.classList.contains('is-open');
+                  if (nextOpen) {
+                     openMegaDropdown(dropdown);
+                  } else {
+                     setMegaDropdownState(dropdown, false);
+                  }
+               } else if (!hoverDevice.matches && !dropdown.classList.contains('is-open')) {
+                  // Pada perangkat layar sentuh >= 992px, ketukan pertama membuka dropdown dan ketukan kedua mengikuti link
+                  event.preventDefault();
+                  openMegaDropdown(dropdown);
+               }
             }
             return;
          }
@@ -135,13 +225,21 @@
          }
 
          if (!event.target.closest('[data-mega-dropdown]')) {
+            cancelMegaCloseTimer();
             closeAllMegaDropdowns(null);
          }
       });
 
-      // Navigasi keyboard pada mega-menu & tablist
+      // Navigasi keyboard pada header, mega-menu & tablist
       document.addEventListener('focusin', function (event) {
          if (!(event.target instanceof Element)) return;
+
+         if (event.target.closest('.app-header')) {
+            const header = document.querySelector('.app-header');
+            if (header) {
+               header.classList.remove('is-hidden');
+            }
+         }
 
          const tabTrigger = event.target.closest('header [data-mega-tab][data-bs-target]');
          if (tabTrigger) {
@@ -160,6 +258,7 @@
                || document.querySelector('[data-mega-dropdown].is-open');
             if (openDropdown) {
                const toggle = openDropdown.querySelector('[data-mega-toggle]');
+               cancelMegaCloseTimer();
                setMegaDropdownState(openDropdown, false);
                if (toggle) toggle.focus();
             }
@@ -171,8 +270,7 @@
             const dropdown = megaToggle.closest('[data-mega-dropdown]');
             if (dropdown) {
                event.preventDefault();
-               closeAllMegaDropdowns(dropdown);
-               setMegaDropdownState(dropdown, true);
+               openMegaDropdown(dropdown);
                const firstTab = dropdown.querySelector('[data-mega-tab]');
                if (firstTab) firstTab.focus();
             }
@@ -198,10 +296,12 @@
 
       // Tutup mega-menu jika modal atau offcanvas dibuka agar backdrop tidak menumpuk
       document.addEventListener('show.bs.modal', function () {
+         cancelMegaCloseTimer();
          closeAllMegaDropdowns(null);
       });
 
       document.addEventListener('show.bs.offcanvas', function () {
+         cancelMegaCloseTimer();
          closeAllMegaDropdowns(null);
       });
 
@@ -223,7 +323,7 @@
    }
 
    function initApp() {
-      initTooltips();
+      lastScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
       hideBrokenImageSlots();
       getMegaMenuBackdrop();
       bindGlobalListeners();
