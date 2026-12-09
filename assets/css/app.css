@@ -1,11 +1,18 @@
 :root,
 [data-bs-theme="light"] {
-   --bs-body-color: #262626;
-   --bs-body-color-rgb: 38, 38, 38;
+   /* --bs-body-color: #262626; */
+   /* --bs-body-color-rgb: 38, 38, 38; */
+   --bs-body-color: #525252;
+   --bs-body-color-rgb: 82, 82, 82;
    --bs-tertiary-bg: #f4f4f4;
    --bs-tertiary-bg-rgb: 244, 244, 244;
    --bs-border-color: color-mix(in srgb, var(--bs-body-color) 30%, transparent);
    --bs-border-color-translucent: var(--bs-border-color);
+   --bs-emphasis-color-rgb: var(--bs-body-color-rgb);
+   --indraco-color: #fd4f00;
+   --indraco-color-rgb: 253, 79, 0;
+   --indraco-color-secondary: #01645b;
+   --indraco-color-secondary-rgb: 1, 100, 91;
 }
 
 [data-bs-theme="dark"] {
@@ -17,6 +24,7 @@
    --bs-tertiary-bg-rgb: 51, 51, 51;
    --bs-border-color: color-mix(in srgb, var(--bs-body-color) 30%, transparent);
    --bs-border-color-translucent: var(--bs-border-color);
+   --bs-emphasis-color-rgb: var(--bs-body-color-rgb);
 }
 
 body {
@@ -197,21 +205,70 @@ body {
 }
 
 .btn-outline {
-   --bs-btn-color: var(--bs-body-color);
-   --bs-btn-bg: transparent;
-   --bs-btn-border-color: var(--bs-body-color);
-   --bs-btn-hover-color: var(--bs-body-bg);
-   --bs-btn-hover-bg: var(--bs-body-color);
-   --bs-btn-hover-border-color: var(--bs-body-color);
-   --bs-btn-focus-shadow-rgb: var(--bs-body-color-rgb);
-   --bs-btn-active-color: var(--bs-body-bg);
-   --bs-btn-active-bg: var(--bs-body-color);
-   --bs-btn-active-border-color: var(--bs-body-color);
-   --bs-btn-disabled-color: var(--bs-body-color);
-   --bs-btn-disabled-bg: transparent;
-   --bs-btn-disabled-border-color: var(--bs-border-color);
+   color: currentColor;
+   border-color: currentColor;
+   background-color: transparent;
+
+   &:hover,
+   &:focus-within {
+      color: white;
+      border-color: var(--indraco-color-secondary);
+      background-color: var(--indraco-color-secondary);
+   }
 }
 
 .bg-color {
    background-color: var(--bs-body-color);
+}
+
+.title-2-line {
+   font-weight: 700;
+   max-width: 17ch;
+   line-height: 1.3;
+
+   &::first-line {
+      font-weight: 100;
+   }
+}
+
+.p-2-clamp {
+   display: -webkit-box;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+   overflow: hidden;
+}
+
+.pagination {
+   --bs-pagination-color: var(--bs-body-color);
+   --bs-pagination-hover-color: var(--bs-body-color);
+   --bs-pagination-active-bg: var(--indraco-color-secondary);
+   --bs-pagination-active-border-color: var(--indraco-color-secondary);
+}
+
+.olshop-list {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 1.5rem 2rem;
+   margin: 0;
+   padding: 0;
+
+   & li {
+      display: flex;
+      align-items: center;
+   }
+
+   & a {
+      display: inline-flex;
+      align-items: center;
+      height: clamp(28px, 3vw, 36px);
+      width: auto;
+   }
+
+   & img {
+      height: 100%;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+   }
 }
