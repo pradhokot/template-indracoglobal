@@ -16,7 +16,8 @@ Template ini dibangun sepenuhnya menggunakan:
   - **Hapus** kode dan style terkait apabila elemen/fitur targetnya sudah tidak digunakan.
 
 ## 2. Konvensi Mini-Blade Template Engine (`assets/js/template-engine.js`)
-- Gunakan prefix `@/` untuk path aset & halaman internal agar resolusi URL konsisten dari subdirektori mana pun.
+- Gunakan prefix `@/` untuk path tautan (`<a href>`), atribut `data-img-theme-*`, serta di dalam file layout, partial, dan komponen (`layouts/`, `components/`, `pages/partials/`, `admin/partials/`).
+- Khusus atribut `src` (`<img>`, `<script>`) dan `<link href>` yang ditulis langsung di dalam halaman entri (`pages/*.html`, `auth/*.html`, `admin/*.html`), gunakan path relatif (`../assets/...`) agar *speculative preload scanner* browser (seperti Firefox) tidak memicu error 404 `/pages/@/assets/...` sebelum `template-engine.js` selesai berjalan.
 - Script yang disisipkan lewat `<template data-push="scripts">` dijalankan **setelah** `DOMContentLoaded` selesai. Jangan membungkus inisialisasi script halaman di dalam `document.addEventListener('DOMContentLoaded', ...)`; jalankan langsung di dalam IIFE `(function () { 'use strict'; ... })();`.
 - Jangan menggunakan atribut `data-section` pada elemen konten biasa karena merupakan direktif reserved milik `template-engine.js`.
 - Pusat data perusahaan berada di `<meta name="app-*">` pada `index.html`. Gunakan `data-config`, `data-config-href`, `data-config-tel`, dan `data-config-mailto` lengkap dengan nilai *fallback*.

@@ -40,6 +40,15 @@
    document.head.appendChild(loadingStyle);
    document.documentElement.classList.add('template-loading');
 
+   // Cegah request 404 /favicon.ico sebelum layout selesai dimuat
+   if (document.head && !document.head.querySelector('link[rel~="icon"]')) {
+      const earlyIcon = document.createElement('link');
+      earlyIcon.rel = 'icon';
+      earlyIcon.type = 'image/x-icon';
+      earlyIcon.href = new URL('assets/images/icon-indraco.ico', rootUrl).href;
+      document.head.appendChild(earlyIcon);
+   }
+
    function readStorage(key, fallback) {
       try {
          return localStorage.getItem(key) || fallback;
@@ -135,6 +144,10 @@
       return promise;
    }
 
+   function createInertFragment() {
+      return document.createElement('template').content;
+   }
+
    function htmlToFragment(html) {
       const tpl = document.createElement('template');
       tpl.innerHTML = html;
@@ -206,7 +219,8 @@
          const name = node.getAttribute('data-section');
          if (!name) continue;
 
-         const fragment = document.createDocumentFragment();
+         // Gunakan fragment inert milik <template> agar <img> dengan prefix "@/" tidak memicu 404 sebelum rewrite
+         const fragment = createInertFragment();
          if (node.tagName === 'TEMPLATE') {
             fragment.appendChild(node.content.cloneNode(true));
          } else {
@@ -228,7 +242,7 @@
          const stackName = node.getAttribute('data-push');
          if (!stackName) continue;
 
-         const fragment = document.createDocumentFragment();
+         const fragment = createInertFragment();
          if (node.tagName === 'TEMPLATE') {
             fragment.appendChild(node.content.cloneNode(true));
          } else {
@@ -374,7 +388,7 @@
       for (const node of stackNodes) {
          const name = node.getAttribute('data-stack');
          const items = stacks.get(name) || [];
-         const combined = document.createDocumentFragment();
+         const combined = createInertFragment();
 
          for (const item of items) {
             combined.appendChild(item.cloneNode(true));
@@ -523,7 +537,8 @@
          }
 
          const targetSrc = hasActiveAttr && activeVal ? activeVal : img.dataset.imgThemeOriginalSrc;
-         if (targetSrc && img.getAttribute('src') !== targetSrc) {
+         const resolvedTarget = targetSrc ? new URL(targetSrc, window.location.href).href : '';
+         if (targetSrc && img.src !== resolvedTarget) {
             img.setAttribute('src', targetSrc);
          }
       });

@@ -88,7 +88,8 @@
          }
 
          const targetSrc = hasActiveAttr && activeVal ? activeVal : img.dataset.imgThemeOriginalSrc;
-         if (targetSrc && img.getAttribute('src') !== targetSrc) {
+         const resolvedTarget = targetSrc ? new URL(targetSrc, window.location.href).href : '';
+         if (targetSrc && img.src !== resolvedTarget) {
             img.setAttribute('src', targetSrc);
          }
       });
