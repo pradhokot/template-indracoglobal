@@ -515,8 +515,10 @@
             if (linkUrl.origin !== window.location.origin) return;
 
             if (normalizePath(linkUrl.pathname) === currentPath) {
-               link.classList.add('active');
                link.setAttribute('aria-current', 'page');
+               if (!link.hasAttribute('data-mega-tab')) {
+                  link.classList.add('active');
+               }
             }
          } catch (_) {
             // Abaikan URL tidak valid

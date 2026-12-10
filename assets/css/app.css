@@ -120,7 +120,8 @@ body {
 }
 
 .link-opacity-50-hover.active,
-[data-mega-dropdown].is-open>.link-body-emphasis {
+[data-mega-dropdown].is-open>.link-body-emphasis,
+[data-mega-toggle][data-has-active-child] {
    --bs-link-opacity: .5;
 }
 
@@ -128,6 +129,11 @@ body {
 .link-opacity-50-hover.active:not([data-mega-tab]),
 [data-mega-tab].active:is([href=""], [href="#"]) {
    pointer-events: none;
+}
+
+/* Tab mega-menu untuk halaman yang sedang dibuka tetap dapat di-hover, namun kursor non-klik */
+[data-mega-tab][aria-current="page"] {
+   cursor: default;
 }
 
 .logo-brand-olshop {
@@ -272,4 +278,15 @@ body {
       object-fit: contain;
       display: block;
    }
+}
+
+.section-list {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+   gap: 3rem;
+}
+
+.article-thumbnail {
+   width: calc(5rem + 1vw);
+   max-width: 120px;
 }
