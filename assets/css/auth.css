@@ -10,7 +10,7 @@ body {
       height: 100%;
       position: absolute;
       inset: 0;
-      background-image: radial-gradient(rgba(var(--bs-body-bg-rgb), .5), rgba(var(--bs-body-bg-rgb), 1));
+      background-image: radial-gradient(rgba(var(--bs-body-bg-rgb), 0), rgba(var(--bs-body-bg-rgb), .75), rgba(var(--bs-body-bg-rgb), 1));
       background-repeat: no-repeat;
       background-position: center;
       background-size: cover;

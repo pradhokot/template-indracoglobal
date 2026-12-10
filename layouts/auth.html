@@ -9,6 +9,7 @@
    <link rel="stylesheet" href="@/assets/vendor/bootstrap-5.3.8-dist/css/bootstrap.min.css">
    <link rel="stylesheet" href="@/assets/vendor/bootstrap-icons-1.13.1/bootstrap-icons.min.css">
    <link rel="stylesheet" href="@/assets/fonts/myFont.css">
+   <link rel="stylesheet" href="@/assets/css/indraco.css">
    <link rel="stylesheet" href="@/assets/css/auth.css">
    <template data-stack="styles"></template>
 </head>
@@ -18,12 +19,11 @@
       <div class="container d-flex align-items-center justify-content-between">
          <a href="@/pages/home.html" class="text-decoration-none d-inline-flex align-items-center"
             aria-label="Kembali ke beranda INDRACO">
-            <img src="@/assets/images/logo-indraco-dark.png"
-               data-img-theme-light="@/assets/images/logo-indraco-dark.png"
-               data-img-theme-dark="@/assets/images/logo-indraco-light.png" alt="Logo INDRACO" class="h-auto"
+            <img src="@/assets/images/logo-indraco.png" data-img-theme-light="@/assets/images/logo-indraco.png"
+               data-img-theme-dark="@/assets/images/logo-indraco-invert.png" alt="Logo INDRACO" class="h-auto"
                style="max-width: 140px;">
          </a>
-         <template data-include="components/theme-switcher.html"></template>
+         <template data-include="components/theme-toggle.html"></template>
       </div>
    </header>
 
