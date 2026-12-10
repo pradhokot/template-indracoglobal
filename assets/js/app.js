@@ -131,6 +131,28 @@
       });
    }
 
+   function syncMobileSidebarActive() {
+      const sidebar = document.getElementById('sidebar');
+      if (!sidebar) return;
+
+      const activeLink = sidebar.querySelector('a[data-nav][aria-current="page"]');
+      if (!activeLink) return;
+
+      let collapseEl = activeLink.closest('.collapse');
+      while (collapseEl && sidebar.contains(collapseEl)) {
+         collapseEl.classList.add('show');
+         if (collapseEl.id) {
+            const escapedId = CSS.escape(collapseEl.id);
+            const trigger = sidebar.querySelector('[data-bs-toggle="collapse"][href="#' + escapedId + '"], [data-bs-toggle="collapse"][data-bs-target="#' + escapedId + '"]');
+            if (trigger) {
+               trigger.classList.remove('collapsed');
+               trigger.setAttribute('aria-expanded', 'true');
+            }
+         }
+         collapseEl = collapseEl.parentElement ? collapseEl.parentElement.closest('.collapse') : null;
+      }
+   }
+
    function openMegaDropdown(dropdown) {
       cancelMegaCloseTimer();
       const header = document.querySelector('.app-header');
@@ -390,6 +412,7 @@
       hideBrokenImageSlots();
       getMegaMenuBackdrop();
       syncAllMegaMenuTabs();
+      syncMobileSidebarActive();
       bindGlobalListeners();
    }
 

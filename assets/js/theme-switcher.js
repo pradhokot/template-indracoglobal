@@ -88,8 +88,14 @@
          }
 
          const targetSrc = hasActiveAttr && activeVal ? activeVal : img.dataset.imgThemeOriginalSrc;
-         const resolvedTarget = targetSrc ? new URL(targetSrc, window.location.href).href : '';
-         if (targetSrc && img.src !== resolvedTarget) {
+         if (!targetSrc) return;
+         let resolvedTarget = targetSrc;
+         try {
+            resolvedTarget = new URL(targetSrc, window.location.href).href;
+         } catch (_) {
+            // Biarkan nilai asli jika URL tidak valid
+         }
+         if (img.src !== resolvedTarget) {
             img.setAttribute('src', targetSrc);
          }
       });
