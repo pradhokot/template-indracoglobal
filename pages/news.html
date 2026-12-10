@@ -9,7 +9,7 @@
 
 <body hidden>
    <template data-extends="layouts/app.html"></template>
-   <template data-section="title">Berita & Acara</template>\
+   <template data-section="title">Berita &amp; Acara</template>
    <template data-push="styles">
       <style>
          @media (min-width: 992px) {
@@ -52,9 +52,10 @@
                   <hr>
 
                   <div class="ratio ratio-1x1 bg-body-tertiary">
-                     <img alt="" class="img-slot object-fit-cover z-1">
+                     <img alt="" loading="lazy" decoding="async" class="img-slot object-fit-cover z-1">
                      <img src="@/assets/images/no-image.png" data-img-theme-light="@/assets/images/no-image.png"
                         data-img-theme-dark="@/assets/images/no-image-invert.png" alt="" aria-hidden="true"
+                        loading="lazy" decoding="async"
                         class="object-fit-contain top-50 start-50 translate-middle w-50 z-0">
                   </div>
 
@@ -118,11 +119,11 @@
                         <ul class="pagination justify-content-center justify-content-lg-end">
                            <li class="page-item d-flex disabled">
                               <a href="#" class="page-link px-2 rounded-0" aria-disabled="true">
-                                 <i class="bi bi-chevron-bar-left"></i>
+                                 <i class="bi bi-chevron-bar-left" aria-hidden="true"></i>
                                  <span class="visually-hidden">Awal</span>
                               </a>
                               <a href="#" class="page-link px-2 rounded-0" aria-disabled="true">
-                                 <i class="bi bi-chevron-left"></i>
+                                 <i class="bi bi-chevron-left" aria-hidden="true"></i>
                                  <span class="visually-hidden">Sebelumnya</span>
                               </a>
                            </li>
@@ -131,12 +132,12 @@
                            <li class="page-item"><a class="page-link" href="#">3</a></li>
                            <li class="page-item d-flex">
                               <a class="page-link rounded-0 px-2" href="#">
-                                 <i class="bi bi-chevron-bar-right"></i>
-                                 <span class="visually-hidden">Akhir</span>
+                                 <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                                 <span class="visually-hidden">Berikutnya</span>
                               </a>
                               <a class="page-link rounded-0 px-2" href="#">
-                                 <i class="bi bi-chevron-right"></i>
-                                 <span class="visually-hidden">Berikutnya</span>
+                                 <i class="bi bi-chevron-bar-right" aria-hidden="true"></i>
+                                 <span class="visually-hidden">Akhir</span>
                               </a>
                            </li>
                         </ul>

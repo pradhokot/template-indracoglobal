@@ -280,6 +280,9 @@
             if (isCurrentPage || !rawHref || rawHref === '#') {
                event.preventDefault();
                showMegaTab(tabTrigger);
+            } else if (tabTrigger.hash && tabTrigger.pathname === window.location.pathname) {
+               cancelMegaCloseTimer();
+               closeAllMegaDropdowns(null);
             }
             return;
          }
@@ -390,6 +393,9 @@
       bindGlobalListeners();
    }
 
-   initApp();
-   document.addEventListener('template:ready', initApp);
+   if (window.TemplateEngine && !window.TemplateEngine.isDomMounted && !window.TemplateEngine.isReady) {
+      document.addEventListener('template:ready', initApp, { once: true });
+   } else {
+      initApp();
+   }
 })();

@@ -54,7 +54,8 @@
 @media (prefers-reduced-motion: reduce) {
 
    .app-header,
-   .mega-menu-backdrop {
+   .mega-menu-backdrop,
+   .collapse-toggle::after {
       transition: none;
    }
 }
@@ -122,13 +123,6 @@
 
 .collapse-toggle:not(.collapsed)::after {
    transform: translateY(-50%) rotate(0deg);
-}
-
-.skip-link:focus {
-   position: fixed !important;
-   top: .75rem;
-   left: .75rem;
-   z-index: 1080;
 }
 
 .container,

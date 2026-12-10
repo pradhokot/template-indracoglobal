@@ -1,7 +1,5 @@
 :root,
 [data-bs-theme="light"] {
-   /* --bs-body-color: #262626; */
-   /* --bs-body-color-rgb: 38, 38, 38; */
    --bs-body-color: #525252;
    --bs-body-color-rgb: 82, 82, 82;
    --bs-tertiary-bg: #f4f4f4;
@@ -98,4 +96,11 @@ body {
 .img-slot[src=""],
 .img-slot[src="#"] {
    display: none;
+}
+
+.skip-link:focus {
+   position: fixed !important;
+   top: .75rem;
+   left: .75rem;
+   z-index: 1080;
 }

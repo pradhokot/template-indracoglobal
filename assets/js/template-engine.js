@@ -114,18 +114,25 @@
 
    const fetchCache = new Map();
 
-   async function fetchHtml(url) {
+   function fetchHtml(url) {
       if (fetchCache.has(url)) {
          return fetchCache.get(url);
       }
 
-      const response = await fetch(url, { cache: 'no-cache' });
-      if (!response.ok) {
-         throw new Error('Gagal memuat template "' + url + '" (HTTP ' + response.status + ')');
-      }
-      const text = await response.text();
-      fetchCache.set(url, text);
-      return text;
+      const promise = fetch(url, { cache: 'no-cache' })
+         .then(function (response) {
+            if (!response.ok) {
+               throw new Error('Gagal memuat template "' + url + '" (HTTP ' + response.status + ')');
+            }
+            return response.text();
+         })
+         .catch(function (err) {
+            fetchCache.delete(url);
+            throw err;
+         });
+
+      fetchCache.set(url, promise);
+      return promise;
    }
 
    function htmlToFragment(html) {
@@ -140,6 +147,9 @@
       }
 
       const includeNodes = Array.from(rootNode.querySelectorAll('[data-include]'));
+      if (includeNodes.length === 0) return;
+
+      const tasks = [];
       for (const node of includeNodes) {
          const rawPath = node.getAttribute('data-include');
          if (!rawPath) continue;
@@ -149,25 +159,41 @@
             throw new Error('Terdeteksi circular include pada: ' + includeUrl);
          }
 
-         const html = await fetchHtml(includeUrl);
-         const fragment = htmlToFragment(html);
+         tasks.push({
+            node: node,
+            includeUrl: includeUrl,
+            htmlPromise: fetchHtml(includeUrl)
+         });
+      }
+
+      // Muat seluruh partial pada level yang sama secara paralel
+      const resolvedTasks = await Promise.all(tasks.map(async function (task) {
+         return {
+            node: task.node,
+            includeUrl: task.includeUrl,
+            html: await task.htmlPromise
+         };
+      }));
+
+      for (const item of resolvedTasks) {
+         const fragment = htmlToFragment(item.html);
          rewriteAtUrls(fragment);
 
          const nextStack = new Set(activeStack);
-         nextStack.add(includeUrl);
+         nextStack.add(item.includeUrl);
 
-         // Kumpulkan push yang berasal dari dalam partial
+         // Kumpulkan push yang berasal dari dalam partial sesuai urutan DOM
          collectPushes(fragment, stacks);
 
          // Proses nested include di dalam partial
-         await processIncludes(fragment, includeUrl, stacks, nextStack, depth + 1);
+         await processIncludes(fragment, item.includeUrl, stacks, nextStack, depth + 1);
 
-         if (node.tagName === 'TEMPLATE') {
-            node.replaceWith(fragment);
+         if (item.node.tagName === 'TEMPLATE') {
+            item.node.replaceWith(fragment);
          } else {
-            node.removeAttribute('data-include');
-            node.innerHTML = '';
-            node.appendChild(fragment);
+            item.node.removeAttribute('data-include');
+            item.node.innerHTML = '';
+            item.node.appendChild(fragment);
          }
       }
    }
@@ -505,6 +531,7 @@
 
    function markActiveNavLinks() {
       const currentPath = normalizePath(window.location.pathname);
+      const currentSearch = window.location.search;
 
       document.querySelectorAll('a.nav-link[href], a[data-nav][href]').forEach(function (link) {
          const rawHref = link.getAttribute('href');
@@ -513,6 +540,8 @@
          try {
             const linkUrl = new URL(link.href);
             if (linkUrl.origin !== window.location.origin) return;
+            if (linkUrl.hash) return;
+            if (linkUrl.search && linkUrl.search !== currentSearch) return;
 
             if (normalizePath(linkUrl.pathname) === currentPath) {
                link.setAttribute('aria-current', 'page');
@@ -569,10 +598,8 @@
 
    async function render() {
       const stacks = new Map();
-      const config = await loadAppConfig();
-      window.TemplateEngine.config = config;
-
       const extendsNode = document.querySelector('[data-extends]');
+      let config;
 
       if (extendsNode) {
          const layoutPath = extendsNode.getAttribute('data-extends');
@@ -583,8 +610,14 @@
          const pageStacks = new Map();
          collectPushes(document, pageStacks);
 
-         // Muat file layout
-         const layoutHtml = await fetchHtml(layoutUrl);
+         // Muat pengaturan global dan file layout secara paralel
+         const [loadedConfig, layoutHtml] = await Promise.all([
+            loadAppConfig(),
+            fetchHtml(layoutUrl)
+         ]);
+         config = loadedConfig;
+         window.TemplateEngine.config = config;
+
          const parsed = new DOMParser().parseFromString(layoutHtml, 'text/html');
 
          rewriteAtUrls(parsed.head);
@@ -656,11 +689,15 @@
          await waitForStylesheets();
          syncInitialThemeImages();
          markActiveNavLinks();
+         window.TemplateEngine.isDomMounted = true;
          revealPage();
 
          await runScriptsSequentially(headScripts, document.head);
          await runScriptsSequentially(bodyScripts, document.body);
       } else {
+         config = await loadAppConfig();
+         window.TemplateEngine.config = config;
+
          // Mode standalone (tanpa data-extends, tetap mendukung include, push/stack, config, & script dinamis)
          const existingScripts = new WeakSet(document.querySelectorAll('script'));
          const existingLinks = new WeakSet(document.querySelectorAll('link[rel="stylesheet"]'));
@@ -698,6 +735,7 @@
          await waitForStylesheets();
          syncInitialThemeImages();
          markActiveNavLinks();
+         window.TemplateEngine.isDomMounted = true;
          revealPage();
 
          await runScriptsSequentially(injectedHeadScripts, document.head);
@@ -712,6 +750,7 @@
 
    window.TemplateEngine = {
       rootUrl: rootUrl,
+      isDomMounted: false,
       isReady: false,
       config: {},
       url: function (path) {

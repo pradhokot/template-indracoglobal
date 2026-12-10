@@ -9,13 +9,9 @@
 
 <body hidden>
    <template data-extends="layouts/app.html"></template>
-   <template data-section="title">Brand Supresso</template>
+   <template data-section="title">Merek Supresso</template>
    <template data-push="styles">
       <style>
-         body {
-            padding-top: 0 !important;
-         }
-
          body>header {
             position: relative !important;
             transform: none !important;
@@ -42,6 +38,12 @@
          .menu-variant-item>a:focus img,
          .menu-variant-item>a.active img {
             transform: translate(-50%, -65%) scale(1.5);
+         }
+
+         @media (prefers-reduced-motion: reduce) {
+            .menu-variant-item .figure-img img {
+               transition: none;
+            }
          }
 
          .variant-header {
@@ -90,10 +92,10 @@
    </template>
 
    <template data-section="content">
-      <h1 class="visually-hidden">Produk Brand Supresso</h1>
+      <h1 class="visually-hidden">Produk Merek Supresso</h1>
 
       <!-- breadcrumb halaman -->
-      <nav aria-label="breadcrumb" class="container py-3 mb-5 small">
+      <nav aria-label="Jejak halaman" class="container py-3 mb-5 small">
          <ol class="breadcrumb mb-0">
             <li class="breadcrumb-item">
                <a href="@/pages/products.html"
@@ -102,7 +104,7 @@
                </a>
             </li>
             <li class="breadcrumb-item active" aria-current="page">
-               Brand Supresso
+               Merek Supresso
             </li>
          </ol>
       </nav>
@@ -126,19 +128,19 @@
          <div class="d-flex">
             <div class="menu-category nav nav-tabs flex-nowrap text-nowrap mx-auto border-0" role="tablist"
                aria-label="Kategori produk Supresso">
-               <button type="button" id="tab-single-origin" role="tab"
+               <button type="button" id="tab-single-origin" role="tab" lang="en"
                   class="menu-category-item nav-link link-body-emphasis link-opacity-50-hover text-capitalize border-0 active"
                   data-bs-toggle="tab" data-bs-target="#brand-category-single-origin"
                   aria-controls="brand-category-single-origin" aria-selected="true">single origin</button>
-               <button type="button" id="tab-gourmet" role="tab"
+               <button type="button" id="tab-gourmet" role="tab" lang="en"
                   class="menu-category-item nav-link link-body-emphasis link-opacity-50-hover text-capitalize border-0"
                   data-bs-toggle="tab" data-bs-target="#brand-category-gourmet"
                   aria-controls="brand-category-gourmet" aria-selected="false">gourmet</button>
-               <button type="button" id="tab-world-blend" role="tab"
+               <button type="button" id="tab-world-blend" role="tab" lang="en"
                   class="menu-category-item nav-link link-body-emphasis link-opacity-50-hover text-capitalize border-0"
                   data-bs-toggle="tab" data-bs-target="#brand-category-world-blend"
                   aria-controls="brand-category-world-blend" aria-selected="false">world blend</button>
-               <button type="button" id="tab-the-collection" role="tab"
+               <button type="button" id="tab-the-collection" role="tab" lang="en"
                   class="menu-category-item nav-link link-body-emphasis link-opacity-50-hover text-capitalize border-0"
                   data-bs-toggle="tab" data-bs-target="#brand-category-the-collection"
                   aria-controls="brand-category-the-collection" aria-selected="false">the collection</button>
@@ -149,7 +151,7 @@
                <button type="button" id="tab-accessories" role="tab"
                   class="menu-category-item nav-link link-body-emphasis link-opacity-50-hover text-capitalize border-0"
                   data-bs-toggle="tab" data-bs-target="#brand-category-accessories"
-                  aria-controls="brand-category-accessories" aria-selected="false">accessories</button>
+                  aria-controls="brand-category-accessories" aria-selected="false">aksesoris</button>
             </div>
          </div>
       </div>
@@ -331,9 +333,9 @@
                                  segar - Natural</p>
                            </div>
                            <div class="col-12 col-lg-auto ms-lg-auto">
-                              <p class="product-acidity text-capitalize">medium acidity <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-viscosity text-capitalize">mild body <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-process text-uppercase">FULL CITY ROAST</p>
+                              <p class="product-acidity text-capitalize"><span lang="en">medium acidity</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-viscosity text-capitalize"><span lang="en">mild body</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-process text-uppercase" lang="en">FULL CITY ROAST</p>
                               <p class="product-ingredient text-capitalize">100% Kopi Arabica</p>
                            </div>
                         </div>
@@ -348,11 +350,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -369,11 +373,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -390,11 +396,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -411,11 +419,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -450,9 +460,9 @@
                                  segar - Natural</p>
                            </div>
                            <div class="col-12 col-lg-auto ms-lg-auto">
-                              <p class="product-acidity text-capitalize">medium acidity <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-viscosity text-capitalize">mild body <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-process text-uppercase">FULL CITY ROAST</p>
+                              <p class="product-acidity text-capitalize"><span lang="en">medium acidity</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-viscosity text-capitalize"><span lang="en">mild body</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-process text-uppercase" lang="en">FULL CITY ROAST</p>
                               <p class="product-ingredient text-capitalize">100% Kopi Arabica</p>
                            </div>
                         </div>
@@ -467,11 +477,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -488,11 +500,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -509,11 +523,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -530,11 +546,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -569,9 +587,9 @@
                                  segar - Natural</p>
                            </div>
                            <div class="col-12 col-lg-auto ms-lg-auto">
-                              <p class="product-acidity text-capitalize">medium acidity <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-viscosity text-capitalize">mild body <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-process text-uppercase">FULL CITY ROAST</p>
+                              <p class="product-acidity text-capitalize"><span lang="en">medium acidity</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-viscosity text-capitalize"><span lang="en">mild body</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-process text-uppercase" lang="en">FULL CITY ROAST</p>
                               <p class="product-ingredient text-capitalize">100% Kopi Arabica</p>
                            </div>
                         </div>
@@ -586,11 +604,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -607,11 +627,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -628,11 +650,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -649,11 +673,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -688,9 +714,9 @@
                                  segar - Natural</p>
                            </div>
                            <div class="col-12 col-lg-auto ms-lg-auto">
-                              <p class="product-acidity text-capitalize">medium acidity <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-viscosity text-capitalize">mild body <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-process text-uppercase">FULL CITY ROAST</p>
+                              <p class="product-acidity text-capitalize"><span lang="en">medium acidity</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-viscosity text-capitalize"><span lang="en">mild body</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-process text-uppercase" lang="en">FULL CITY ROAST</p>
                               <p class="product-ingredient text-capitalize">100% Kopi Arabica</p>
                            </div>
                         </div>
@@ -705,11 +731,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -726,11 +754,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -747,11 +777,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -768,11 +800,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -807,9 +841,9 @@
                                  segar - Natural</p>
                            </div>
                            <div class="col-12 col-lg-auto ms-lg-auto">
-                              <p class="product-acidity text-capitalize">medium acidity <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-viscosity text-capitalize">mild body <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-process text-uppercase">FULL CITY ROAST</p>
+                              <p class="product-acidity text-capitalize"><span lang="en">medium acidity</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-viscosity text-capitalize"><span lang="en">mild body</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-process text-uppercase" lang="en">FULL CITY ROAST</p>
                               <p class="product-ingredient text-capitalize">100% Kopi Arabica</p>
                            </div>
                         </div>
@@ -824,11 +858,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -845,11 +881,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -866,11 +904,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -887,11 +927,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -926,9 +968,9 @@
                                  segar - Natural</p>
                            </div>
                            <div class="col-12 col-lg-auto ms-lg-auto">
-                              <p class="product-acidity text-capitalize">medium acidity <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-viscosity text-capitalize">mild body <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-process text-uppercase">FULL CITY ROAST</p>
+                              <p class="product-acidity text-capitalize"><span lang="en">medium acidity</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-viscosity text-capitalize"><span lang="en">mild body</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-process text-uppercase" lang="en">FULL CITY ROAST</p>
                               <p class="product-ingredient text-capitalize">100% Kopi Arabica</p>
                            </div>
                         </div>
@@ -943,11 +985,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -964,11 +1008,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -985,11 +1031,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1006,11 +1054,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1045,9 +1095,9 @@
                                  segar - Natural</p>
                            </div>
                            <div class="col-12 col-lg-auto ms-lg-auto">
-                              <p class="product-acidity text-capitalize">medium acidity <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-viscosity text-capitalize">mild body <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-process text-uppercase">FULL CITY ROAST</p>
+                              <p class="product-acidity text-capitalize"><span lang="en">medium acidity</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-viscosity text-capitalize"><span lang="en">mild body</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-process text-uppercase" lang="en">FULL CITY ROAST</p>
                               <p class="product-ingredient text-capitalize">100% Kopi Arabica</p>
                            </div>
                         </div>
@@ -1062,11 +1112,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1083,11 +1135,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1104,11 +1158,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1125,11 +1181,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1164,9 +1222,9 @@
                                  segar - Natural</p>
                            </div>
                            <div class="col-12 col-lg-auto ms-lg-auto">
-                              <p class="product-acidity text-capitalize">medium acidity <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-viscosity text-capitalize">mild body <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-process text-uppercase">FULL CITY ROAST</p>
+                              <p class="product-acidity text-capitalize"><span lang="en">medium acidity</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-viscosity text-capitalize"><span lang="en">mild body</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-process text-uppercase" lang="en">FULL CITY ROAST</p>
                               <p class="product-ingredient text-capitalize">100% Kopi Arabica</p>
                            </div>
                         </div>
@@ -1181,11 +1239,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1202,11 +1262,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1223,11 +1285,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1244,11 +1308,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1283,9 +1349,9 @@
                                  segar - Natural</p>
                            </div>
                            <div class="col-12 col-lg-auto ms-lg-auto">
-                              <p class="product-acidity text-capitalize">medium acidity <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-viscosity text-capitalize">mild body <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
-                              <p class="product-process text-uppercase">FULL CITY ROAST</p>
+                              <p class="product-acidity text-capitalize"><span lang="en">medium acidity</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-viscosity text-capitalize"><span lang="en">mild body</span> <br> <span aria-label="3,5 dari 5">● ● ● ◐ ○</span></p>
+                              <p class="product-process text-uppercase" lang="en">FULL CITY ROAST</p>
                               <p class="product-ingredient text-capitalize">100% Kopi Arabica</p>
                            </div>
                         </div>
@@ -1300,11 +1366,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1321,11 +1389,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1342,11 +1412,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1363,11 +1435,13 @@
                               <article class="card border-0 bg-body-tertiary">
                                  <div class="card-header p-0 bg-transparent border-0 rounded-0">
                                     <div class="card-img ratio ratio-1x1">
-                                       <img src="@/assets/images/contoh-produk.webp" alt="" class="img-slot z-1">
+                                       <img src="@/assets/images/contoh-produk.webp" alt="" loading="lazy"
+                                          decoding="async" class="img-slot z-1">
                                        <img src="@/assets/images/no-image.png"
                                           data-img-theme-light="@/assets/images/no-image.png"
                                           data-img-theme-dark="@/assets/images/no-image-invert.png" alt=""
-                                          aria-hidden="true" class="object-fit-contain p-5 z-0">
+                                          aria-hidden="true" loading="lazy" decoding="async"
+                                          class="object-fit-contain p-5 z-0">
                                     </div>
                                  </div>
                                  <div class="card-body text-center">
@@ -1763,7 +1837,7 @@
 
          <div class="category-item tab-pane fade" id="brand-category-accessories" role="tabpanel"
             aria-labelledby="tab-accessories" tabindex="0">
-            <h2 class="visually-hidden">Kategori Accessories</h2>
+            <h2 class="visually-hidden">Kategori Aksesoris</h2>
 
             <header class="header-tab-pane sticky-top overflow-auto bg-body-secondary">
                <ol class="menu-variant list-unstyled d-flex gap-4 p-4 mb-0 justify-content-lg-center column-gap-xxl-5">

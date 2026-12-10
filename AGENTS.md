@@ -41,3 +41,10 @@ Template ini dibangun sepenuhnya menggunakan:
 - Setiap tautan, tombol ikon, dan input form wajib memiliki nama aksesibel (`<label>`, `aria-label`, atau teks `.visually-hidden`). Ikon/gambar dekoratif wajib diberi `aria-hidden="true"` dan/atau `alt=""`.
 - Seluruh tautan eksternal dengan `target="_blank"` wajib menyertakan `rel="noopener noreferrer"`.
 - Gunakan entitas HTML `&amp;` untuk karakter `&` di dalam teks HTML, dan hindari protokol usang seperti `fax:`.
+
+## 5. Standar Bahasa Default (`lang="id"`) & Konsistensi Istilah
+- Seluruh layout dan halaman wajib menggunakan `<html lang="id">` sebagai bahasa default.
+- Seluruh teks antarmuka, `<label>`, `aria-label`, `title`, `.visually-hidden`, pesan validasi, judul halaman, dan konten utama wajib menggunakan **Bahasa Indonesia** yang baku dan konsisten antar-halaman:
+  - Gunakan istilah seragam seperti: `Surel` (bukan campur `Email`), `Dasbor` (bukan campur `Dashboard`), `Masuk` (bukan `Login`), `Jejak halaman` untuk `aria-label` breadcrumb, `Merek` (bukan `Brand`), `Profil Perusahaan` (bukan `Company Profile`), dan `Situs Web` (bukan `Website`).
+  - Penamaan menu di navbar desktop, sidebar seluler, footer, dan judul halaman tujuan wajib konsisten (mis. `Mesin Kapsul Kopi`, `Alat Penggiling`, `Pembuih Susu`, `Moka Pot`).
+- Istilah, nama divisi bisnis, tagline resmi, atau terminologi produk/kopi berbahasa asing yang sengaja dipertahankan dalam bahasa Inggris (mis. `Single Origin`, `Full City Roast`, `General Trade`, `French Press`, tombol `English`, tagline resmi) wajib diberi atribut `lang="en"` (atau kode bahasa terkait) sesuai standar WCAG 3.1.2.

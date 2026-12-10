@@ -57,3 +57,9 @@
       margin-left: calc(var(--admin-sidebar-width) * -1);
    }
 }
+
+@media (prefers-reduced-motion: reduce) {
+   .admin-sidebar {
+      transition: none;
+   }
+}

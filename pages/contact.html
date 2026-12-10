@@ -17,7 +17,7 @@
             <h1 class="display-5 fw-bold">Hubungi Kami</h1>
             <p class="lead mb-5">Kami mudah dijangkau dan akan senang mendengar kabar atau informasi dari Anda.</p>
 
-            <form action="" method="post" class="vstack row-gap-4">
+            <form id="contact-form" method="post" class="vstack row-gap-4">
                <div>
                   <label for="name" class="form-label fw-semibold">Nama*</label>
                   <input type="text"
@@ -113,34 +113,35 @@
                      <ul class="list-unstyled mb-0 vstack row-gap-2">
                         <li class="d-flex align-items-baseline gap-2">
                            <span class="p-1 bg-color rounded-circle flex-shrink-0" aria-hidden="true"></span>
-                           <span>General Trade: <a href="mailto:getra@indracoglobal.com"
+                           <span><span lang="en">General Trade</span>: <a href="mailto:getra@indracoglobal.com"
                                  data-config-mailto="app-email-getra"
                                  class="link-body-emphasis link-underline link-underline-opacity-0 link-underline-opacity-50-hover link-opacity-50-hover"><span
                                     data-config="app-email-getra">getra@indracoglobal.com</span></a></span>
                         </li>
                         <li class="d-flex align-items-baseline gap-2">
                            <span class="p-1 bg-color rounded-circle flex-shrink-0" aria-hidden="true"></span>
-                           <span>Modern Trade: <a href="mailto:motra@indracoglobal.com"
+                           <span><span lang="en">Modern Trade</span>: <a href="mailto:motra@indracoglobal.com"
                                  data-config-mailto="app-email-motra"
                                  class="link-body-emphasis link-underline link-underline-opacity-0 link-underline-opacity-50-hover link-opacity-50-hover"><span
                                     data-config="app-email-motra">motra@indracoglobal.com</span></a></span>
                         </li>
                         <li class="d-flex align-items-baseline gap-2">
                            <span class="p-1 bg-color rounded-circle flex-shrink-0" aria-hidden="true"></span>
-                           <span>E-commerce: <a href="mailto:ecom@indracoglobal.com" data-config-mailto="app-email-ecom"
+                           <span><span lang="en">E-commerce</span>: <a href="mailto:ecom@indracoglobal.com"
+                                 data-config-mailto="app-email-ecom"
                                  class="link-body-emphasis link-underline link-underline-opacity-0 link-underline-opacity-50-hover link-opacity-50-hover"><span
                                     data-config="app-email-ecom">ecom@indracoglobal.com</span></a></span>
                         </li>
                         <li class="d-flex align-items-baseline gap-2">
                            <span class="p-1 bg-color rounded-circle flex-shrink-0" aria-hidden="true"></span>
-                           <span>Food Service: <a href="mailto:fopro@indracoglobal.com"
+                           <span><span lang="en">Food Service</span>: <a href="mailto:fopro@indracoglobal.com"
                                  data-config-mailto="app-email-fopro"
                                  class="link-body-emphasis link-underline link-underline-opacity-0 link-underline-opacity-50-hover link-opacity-50-hover"><span
                                     data-config="app-email-fopro">fopro@indracoglobal.com</span></a></span>
                         </li>
                         <li class="d-flex align-items-baseline gap-2">
                            <span class="p-1 bg-color rounded-circle flex-shrink-0" aria-hidden="true"></span>
-                           <span>F&amp;B Services: <a href="mailto:fobev@indracoglobal.com"
+                           <span><span lang="en">F&amp;B Services</span>: <a href="mailto:fobev@indracoglobal.com"
                                  data-config-mailto="app-email-fobev"
                                  class="link-body-emphasis link-underline link-underline-opacity-0 link-underline-opacity-50-hover link-opacity-50-hover"><span
                                     data-config="app-email-fobev">fobev@indracoglobal.com</span></a></span>
@@ -157,7 +158,7 @@
                      <ul class="list-unstyled mb-0 vstack row-gap-2">
                         <li class="d-flex align-items-baseline gap-2">
                            <span class="p-1 bg-color rounded-circle flex-shrink-0" aria-hidden="true"></span>
-                           <span>International Business: <a href="mailto:inbus@indracoglobal.com"
+                           <span><span lang="en">International Business</span>: <a href="mailto:inbus@indracoglobal.com"
                                  data-config-mailto="app-email-inbus"
                                  class="link-body-emphasis link-underline link-underline-opacity-0 link-underline-opacity-50-hover link-opacity-50-hover"><span
                                     data-config="app-email-inbus">inbus@indracoglobal.com</span></a></span>
@@ -168,6 +169,24 @@
             </div><!-- end row -->
          </div>
       </section>
+   </template>
+
+   <template data-push="scripts">
+      <script>
+         (function () {
+            'use strict';
+
+            const contactForm = document.getElementById('contact-form');
+            if (!contactForm) return;
+
+            contactForm.addEventListener('submit', function (event) {
+               event.preventDefault();
+               if (contactForm.reportValidity()) {
+                  contactForm.reset();
+               }
+            });
+         })();
+      </script>
    </template>
 </body>
 

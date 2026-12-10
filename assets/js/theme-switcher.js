@@ -148,6 +148,9 @@
       }
    });
 
-   bindSwitchers();
-   document.addEventListener('template:ready', bindSwitchers);
+   if (window.TemplateEngine && !window.TemplateEngine.isDomMounted && !window.TemplateEngine.isReady) {
+      document.addEventListener('template:ready', bindSwitchers, { once: true });
+   } else {
+      bindSwitchers();
+   }
 })();
