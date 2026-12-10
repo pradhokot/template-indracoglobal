@@ -210,7 +210,8 @@ body {
    background-color: transparent;
 
    &:hover,
-   &:focus-within {
+   &:focus-visible,
+   &:active {
       color: white;
       border-color: var(--indraco-color-secondary);
       background-color: var(--indraco-color-secondary);
